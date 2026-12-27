@@ -117,5 +117,13 @@
     "thumb": "thumbs/06-gym-business-ig.jpg",
     "caption": "captions/06-gym-business.txt",
     "meta": "0:49 • 2.30 MB"
+  },
+  {
+    "key": "07-cod-rto-trap-yt",
+    "type": "yt",
+    "title": "COD Returns (RTO) Trap: Festive Peak 58% Returns",
+    "src": "videos/07-cod-rto-trap-yt.mp4",
+    "thumb": "thumbs/07-cod-rto-trap-yt.jpg",
+    "meta": "1:12 • 3.08 MB"
   }
 ]
