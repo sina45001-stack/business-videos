@@ -38,5 +38,13 @@
     "src": "videos/03-cinema-popcorn-yt.mp4",
     "thumb": "thumbs/03-cinema-popcorn-yt.jpg",
     "meta": "6:24 • 15.08 MB"
+  },
+  {
+    "key": "04-kirana-vs-darkstore-yt",
+    "type": "yt",
+    "title": "Local Kirana Store vs Dark Store — Margin & Inventory",
+    "src": "videos/04-kirana-vs-darkstore-yt.mp4",
+    "thumb": "thumbs/04-kirana-vs-darkstore-yt.jpg",
+    "meta": "6:10 • 15.07 MB"
   }
 ]
