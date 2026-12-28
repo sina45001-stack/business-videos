@@ -30,5 +30,13 @@
     "src": "videos/02-cloud-kitchen-yt.mp4",
     "thumb": "thumbs/02-cloud-kitchen-yt.jpg",
     "meta": "6:18 • 15.40 MB"
+  },
+  {
+    "key": "03-cinema-popcorn-yt",
+    "type": "yt",
+    "title": "Cinema Hall Secret: Movie Ticket vs Popcorn",
+    "src": "videos/03-cinema-popcorn-yt.mp4",
+    "thumb": "thumbs/03-cinema-popcorn-yt.jpg",
+    "meta": "6:24 • 15.08 MB"
   }
 ]
