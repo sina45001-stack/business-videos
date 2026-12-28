@@ -22,5 +22,13 @@
     "src": "videos/01-chai-vs-coffee-yt.mp4",
     "thumb": "thumbs/01-chai-vs-coffee-yt.jpg",
     "meta": "6:21 • 15.49 MB"
+  },
+  {
+    "key": "02-cloud-kitchen-yt",
+    "type": "yt",
+    "title": "Cloud Kitchen Reality: ₹500 Food Order Breakdown",
+    "src": "videos/02-cloud-kitchen-yt.mp4",
+    "thumb": "thumbs/02-cloud-kitchen-yt.jpg",
+    "meta": "6:18 • 15.40 MB"
   }
 ]
