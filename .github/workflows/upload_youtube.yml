@@ -1,0 +1,57 @@
+name: Upload Video to YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Video key (e.g. 11-indian-wedding-economy-yt) or 'next_pending'"
+        required: true
+        default: "next_pending"
+        type: string
+      privacy:
+        description: "YouTube privacy status"
+        required: true
+        default: "private"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+  push:
+    paths:
+      - "queue/**/metadata.json"
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Upload to YouTube via Data API v3
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          TARGET="${{ github.event.inputs.target || 'next_pending' }}"
+          PRIVACY="${{ github.event.inputs.privacy || 'private' }}"
+          python3 scripts/yt_queue_upload.py --target "$TARGET" --privacy "$PRIVACY"
+
+      - name: Commit uploaded_log.json
+        run: |
+          if [ -n "$(git status --porcelain uploaded_log.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add uploaded_log.json
+            git commit -m "chore: log uploaded YouTube video [skip ci]"
+            git push
+          fi
